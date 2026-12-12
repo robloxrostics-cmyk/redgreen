@@ -90,8 +90,8 @@ public final class AlphaRedGreenPlugin extends JavaPlugin {
 
         if (sub.equals("start")) {
             if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);
-            gameEngine.startGame();
-            sender.sendMessage(color("&aРаунд запущен."));
+            if (gameEngine.startGame()) sender.sendMessage(color("&aРаунд запущен."));
+            else sender.sendMessage(color("&cНельзя запустить игру: проверь число игроков и точки старта/финиша."));
             return true;
         }
 
@@ -112,6 +112,7 @@ public final class AlphaRedGreenPlugin extends JavaPlugin {
     public boolean isRedLight() { return gameEngine.isRed(); }
     public boolean isProtectedArena(Location location) { return gameEngine.isProtectedWorld(location); }
     public void eliminate(Player player, String reason) { gameEngine.eliminate(player, reason); }
+    public void handleQuit(java.util.UUID playerId) { gameEngine.handleQuit(playerId); }
     public String color(String message) { return ChatColor.translateAlternateColorCodes('&', message); }
 
     private boolean noPermission(CommandSender sender) {

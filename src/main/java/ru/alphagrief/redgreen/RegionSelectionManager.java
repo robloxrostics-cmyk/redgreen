@@ -36,7 +36,7 @@ public final class RegionSelectionManager implements Listener {
         player.sendMessage(plugin.color("&aТопорик выдан! ЛКМ и ПКМ по блокам для выделения."));
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
     public void onWandUse(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND || event.getClickedBlock() == null) return;
         Player player = event.getPlayer();

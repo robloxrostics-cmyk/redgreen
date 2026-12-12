@@ -88,8 +88,10 @@ public final class GameEngine {
         red = !red;
         int stage = elapsed < 30 ? 0 : elapsed < 70 ? 1 : 2;
         String path = "difficulty.stages." + stage + ".";
-        int min = plugin.getConfig().getInt(path + (red ? "light-min-seconds" : "light-min-seconds"), red ? 4 : 5);
-        int max = plugin.getConfig().getInt(path + (red ? "light-max-seconds" : "light-max-seconds"), red ? 8 : 12);
+        int min = plugin.getConfig().getInt(red ? "timers.red-min-seconds" : "timers.green-min-seconds", red ? 4 : 5);
+        int max = plugin.getConfig().getInt(red ? "timers.red-max-seconds" : "timers.green-max-seconds", red ? 8 : 12);
+        min = plugin.getConfig().getInt(path + "light-min-seconds", min);
+        max = plugin.getConfig().getInt(path + "light-max-seconds", max);
         lightTicks = Math.max(2, min + new Random().nextInt(Math.max(1, max - min + 1)));
         for (UUID id : players) {
             if (finishers.contains(id)) continue;
@@ -97,7 +99,7 @@ public final class GameEngine {
             if (p == null) continue;
             String key = red ? "red" : "green";
             p.sendTitle(plugin.color(red ? "&cКРАСНЫЙ СВЕТ" : "&aЗЕЛЁНЫЙ СВЕТ"),
-                plugin.color(red ? "&fНе двигайся!" : "&fБеги к финишу!"), 0, lightTicks * 20L, 0);
+                plugin.color(red ? "&fНе двигайся!" : "&fБеги к финишу!"), 0, lightTicks * 20, 0);
             p.playSound(p.getLocation(), key.equals("red") ? Sound.BLOCK_NOTE_BLOCK_BELL : Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1f);
             String custom = plugin.getConfig().getString("sounds." + key);
             if (custom != null && !custom.isBlank()) p.playSound(p.getLocation(), custom, 1f, 1f);
@@ -158,7 +160,7 @@ public final class GameEngine {
     public boolean isEliminated(UUID id) { return players.contains(id) && finishers.contains(id); }
     public boolean isRed() { return running && red; }
     public boolean isRunning() { return running; }
-    public boolean isProtectedWorld(Location l) { return l != null && l.getWorld() != null && players.stream().anyMatch(id -> { Player p=Bukkit.getPlayer(id); return p!=null && p.getWorld().equals(l.getWorld()); }); }
+    public boolean isProtectedWorld(Location l) { return false; }
 
     private void updateBoards() {
         for (UUID id : players) {

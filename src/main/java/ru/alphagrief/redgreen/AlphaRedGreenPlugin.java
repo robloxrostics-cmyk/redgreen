@@ -10,14 +10,17 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class AlphaRedGreenPlugin extends JavaPlugin {
     private ArenaManager arenaManager;
     private GameEngine gameEngine;
-    private AdminMenu adminMenu;\n    private RegionSelectionManager regionSelectionManager;
+    private AdminMenu adminMenu;
+    private RegionSelectionManager regionSelectionManager;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         arenaManager = new ArenaManager(this);
         gameEngine = new GameEngine(this);
-        adminMenu = new AdminMenu(this);\n        regionSelectionManager = new RegionSelectionManager(this);\n        getServer().getPluginManager().registerEvents(regionSelectionManager, this);
+        adminMenu = new AdminMenu(this);
+        regionSelectionManager = new RegionSelectionManager(this);
+        getServer().getPluginManager().registerEvents(regionSelectionManager, this);
         getServer().getPluginManager().registerEvents(adminMenu, this);
         getServer().getPluginManager().registerEvents(new PlayerStateListener(this), this);
         getCommand("arg").setExecutor(this);
@@ -39,7 +42,20 @@ public final class AlphaRedGreenPlugin extends JavaPlugin {
 
         String sub = args[0].toLowerCase();
 
-        if (sub.equals("wand") && sender instanceof Player player) {\n            if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);\n            regionSelectionManager.giveWand(player);\n            return true;\n        }\n\n        if ((sub.equals("setstartregion") || sub.equals("setfinishregion")) && sender instanceof Player player) {\n            if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);\n            boolean startRegion = sub.equals("setstartregion");\n            regionSelectionManager.saveSelection(player, startRegion ? "start" : "finish", startRegion ? "start" : "finish");\n            return true;\n        }\n\n        if (sub.equals("gui") && sender instanceof Player player) {
+        if (sub.equals("wand") && sender instanceof Player player) {
+            if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);
+            regionSelectionManager.giveWand(player);
+            return true;
+        }
+
+        if ((sub.equals("setstartregion") || sub.equals("setfinishregion")) && sender instanceof Player player) {
+            if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);
+            boolean startRegion = sub.equals("setstartregion");
+            regionSelectionManager.saveSelection(player, startRegion ? "start" : "finish", startRegion ? "start" : "finish");
+            return true;
+        }
+
+        if (sub.equals("gui") && sender instanceof Player player) {
             if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);
             adminMenu.open(player);
             return true;

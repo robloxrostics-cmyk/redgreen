@@ -9,12 +9,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class AlphaRedGreenPlugin extends JavaPlugin {
     private ArenaManager arenaManager;
-    private GameEngine gameEngine;
+    private GameEngine gameEngine;\n    private AdminMenu adminMenu;
 
     @Override public void onEnable() {
         saveDefaultConfig();
         arenaManager = new ArenaManager(this);
-        gameEngine = new GameEngine(this);
+        gameEngine = new GameEngine(this);\n        adminMenu = new AdminMenu(this);\n        getServer().getPluginManager().registerEvents(adminMenu, this);
         getServer().getPluginManager().registerEvents(new PlayerStateListener(this), this);
         getCommand("arg").setExecutor(this);
         getLogger().info("AlphaRedGreen core enabled.");
@@ -26,10 +26,10 @@ public final class AlphaRedGreenPlugin extends JavaPlugin {
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage(color("&6AlphaRedGreen &8» &7join, leave, setstart, setfinish, setdoll, setwatchroom, setlobby, sethouse1-3, start, stop, reload"));
+            sender.sendMessage(color("&6AlphaRedGreen &8» &7gui, join, leave, setstart, setfinish, setdoll, setwatchroom, setlobby, sethouse1-3, start, stop, reload"));
             return true;
         }
-        String sub = args[0].toLowerCase();
+        String sub = args[0].toLowerCase();\n        if (sub.equals("gui") && sender instanceof Player p) {\n            if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);\n            adminMenu.open(p); return true;\n        }
         if (sub.equals("reload")) {
             if (!sender.hasPermission("alpharedgreen.admin")) return noPermission(sender);
             reloadConfig(); sender.sendMessage(color("&aКонфигурация перезагружена.")); return true;

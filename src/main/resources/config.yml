@@ -1,0 +1,99 @@
+settings:
+  language: ru
+  min-players: 2
+  max-players: 24
+  auto-start: true
+
+timers:
+  recruitment-seconds: 180
+  game-seconds: 120
+  red-min-seconds: 4
+  red-max-seconds: 8
+  green-min-seconds: 5
+  green-max-seconds: 12
+
+houses:
+  count: 3
+  distribute-players: true
+  open-doors-on-start: true
+  close-doors-after-game: true
+
+locations:
+  house-1: null
+  house-2: null
+  house-3: null
+  start: null
+  finish: null
+  finish-radius: 5.0
+  doll: null
+  spectator-room: null
+  lobby: null
+
+difficulty:
+  stages:
+    - after-seconds: 0
+      doll-turn-ticks: 30
+      light-min-seconds: 7
+      light-max-seconds: 12
+    - after-seconds: 30
+      doll-turn-ticks: 20
+      light-min-seconds: 5
+      light-max-seconds: 9
+    - after-seconds: 70
+      doll-turn-ticks: 10
+      light-min-seconds: 3
+      light-max-seconds: 6
+
+sounds:
+  enabled: true
+  red: alpharedgreen:red
+  green: alpharedgreen:green
+  volume: 1.0
+  pitch: 1.0
+
+scoreboard:
+  enabled: true
+  title: '&6&lALPHAGRIEF'
+  update-ticks: 20
+
+players:
+  assign-numbers: true
+  teleport-to-spectator-on-elimination: true
+  spectator-gamemode: SPECTATOR
+  blocked-commands:
+    - spawn
+    - home
+    - tpa
+    - tp
+    - back
+    - arg join
+
+rewards:
+  enabled: true
+  execute-as-console: true
+  places:
+    1:
+      - 'rubles add %player% 500'
+    2:
+      - 'rubles add %player% 300'
+    3:
+      - 'rubles add %player% 100'
+
+leaderboard:
+  enabled: true
+  storage: sqlite
+  top-size: 10
+
+protection:
+  block-break: true
+  block-place: true
+  explosions: true
+  fire-spread: true
+  pvp: true
+
+admin-gui:
+  enabled: true
+  log-actions: true
+
+messages:
+  prefix: '&6AlphaRedGreen &8» &7'

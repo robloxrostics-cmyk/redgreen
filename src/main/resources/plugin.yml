@@ -1,0 +1,16 @@
+name: AlphaRedGreen
+version: 2.0.0
+main: ru.alphagrief.redgreen.AlphaRedGreenPlugin
+api-version: '1.21'
+softdepend: [WorldEdit]
+commands:
+  arg:
+    description: AlphaRedGreen game command
+    usage: /arg
+permissions:
+  alpharedgreen.admin:
+    default: op
+  alpharedgreen.play:
+    default: true
+  alpharedgreen.spectate:
+    default: true
